@@ -16,9 +16,13 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
 
+  // Seules les pages connues ont une bannière sombre derrière l'en-tête.
+  const isSolid = isScrolled || !navLinks.some((link) => link.path === location.pathname);
+
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -29,7 +33,7 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
+        isSolid
           ? 'bg-cream/95 backdrop-blur-md shadow-lg'
           : 'bg-transparent'
       }`}
@@ -50,7 +54,7 @@ export default function Header() {
                 key={link.path}
                 to={link.path}
                 className={`relative text-sm font-medium uppercase tracking-wider transition-colors duration-300 ${
-                  isScrolled ? 'text-dark-soft hover:text-forest' : 'text-white/90 hover:text-white'
+                  isSolid ? 'text-dark-soft hover:text-forest' : 'text-white/90 hover:text-white'
                 } ${
                   location.pathname === link.path ? 'after:scale-x-100' : ''
                 } after:absolute after:bottom-[-4px] after:left-0 after:w-full after:h-[2px] after:bg-gold after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100`}
@@ -70,20 +74,21 @@ export default function Header() {
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className={`lg:hidden relative w-8 h-8 flex items-center justify-center transition-colors ${
-              isScrolled ? 'text-dark' : 'text-white'
+              isSolid ? 'text-dark' : 'text-white'
             }`}
             aria-label="Menu"
+            aria-expanded={isMobileMenuOpen}
           >
             <div className="flex flex-col gap-1.5">
               <span className={`block w-6 h-[2px] transition-all duration-300 ${
-                isScrolled ? 'bg-dark' : 'bg-white'
-              } ${isMobileMenuOpen ? 'rotate-45 translate-y-[3.5px]' : ''}`} />
+                isSolid ? 'bg-dark' : 'bg-white'
+              } ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`} />
               <span className={`block w-6 h-[2px] transition-all duration-300 ${
-                isScrolled ? 'bg-dark' : 'bg-white'
+                isSolid ? 'bg-dark' : 'bg-white'
               } ${isMobileMenuOpen ? 'opacity-0' : ''}`} />
               <span className={`block w-6 h-[2px] transition-all duration-300 ${
-                isScrolled ? 'bg-dark' : 'bg-white'
-              } ${isMobileMenuOpen ? '-rotate-45 -translate-y-[3.5px]' : ''}`} />
+                isSolid ? 'bg-dark' : 'bg-white'
+              } ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
             </div>
           </button>
         </div>

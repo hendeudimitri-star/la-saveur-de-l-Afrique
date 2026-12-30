@@ -1,12 +1,37 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { galleryImages } from '../data/galleryData';
+import usePageTitle from '../utils/usePageTitle';
 
 const categories = ['Toutes', ...new Set(galleryImages.map((img) => img.category))];
 
 export default function Gallery() {
+  usePageTitle("Galerie");
   const [activeFilter, setActiveFilter] = useState('Toutes');
   const [selectedImage, setSelectedImage] = useState(null);
+
+  const closeRef = useRef(null);
+  const isOpen = selectedImage !== null;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const trigger = document.activeElement;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedImage(null);
+      // « Fermer » est le seul élément interactif : le focus y reste.
+      if (e.key === 'Tab') e.preventDefault();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = overflow;
+      trigger?.focus?.({ preventScroll: true });
+    };
+  }, [isOpen]);
 
   const filteredImages = activeFilter === 'Toutes'
     ? galleryImages
@@ -17,8 +42,8 @@ export default function Gallery() {
       <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-dark overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="/photo/banner/banner-hero-section-galerie.jpg"
-            alt="Galerie"
+            src="/photo/banner/banner-hero-section-galerie.webp"
+            alt=""
             className="w-full h-full object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-dark/90 via-dark/70 to-dark" />
@@ -46,6 +71,8 @@ export default function Gallery() {
             {categories.map((cat) => (
               <button
                 key={cat}
+                type="button"
+                aria-pressed={activeFilter === cat}
                 onClick={() => setActiveFilter(cat)}
                 className={`px-6 py-3 rounded-full text-sm font-medium uppercase tracking-wider transition-all duration-300 ${
                   activeFilter === cat
@@ -61,19 +88,24 @@ export default function Gallery() {
           <motion.div layout className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
             <AnimatePresence mode="popLayout">
               {filteredImages.map((img) => (
-                <motion.div
+                <motion.button
+                  type="button"
+                  aria-label={`Agrandir : ${img.alt}`}
                   key={img.id}
                   layout
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.3 }}
-                  className="break-inside-avoid cursor-pointer group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300"
+                  className="block w-full text-left break-inside-avoid cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300"
                   onClick={() => setSelectedImage(img)}
                 >
                   <img
                     src={img.thumb}
                     alt={img.alt}
+                    width={img.width}
+                    height={img.height}
+                    loading="lazy"
                     className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-dark/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -85,7 +117,7 @@ export default function Gallery() {
                     <p className="text-cream text-sm font-medium">{img.alt}</p>
                     <span className="text-cream/60 text-xs">{img.category}</span>
                   </div>
-                </motion.div>
+                </motion.button>
               ))}
             </AnimatePresence>
           </motion.div>
@@ -98,10 +130,15 @@ export default function Gallery() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedImage.alt}
             className="fixed inset-0 z-50 bg-dark/95 flex items-center justify-center p-4"
             onClick={() => setSelectedImage(null)}
           >
             <button
+              ref={closeRef}
+              type="button"
               onClick={() => setSelectedImage(null)}
               className="absolute top-6 right-6 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center text-cream transition-colors"
               aria-label="Fermer"

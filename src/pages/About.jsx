@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import SectionTitle from '../components/SectionTitle';
 import { Link } from 'react-router-dom';
+import usePageTitle from '../utils/usePageTitle';
 
 const values = [
   {
@@ -35,13 +36,14 @@ const timeline = [
 ];
 
 export default function About() {
+  usePageTitle("Notre histoire");
   return (
     <>
       <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-dark overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="/photo/banner/banner-hero-section-a-propos.jpeg"
-            alt="Chef africain"
+            src="/photo/banner/banner-hero-section-a-propos.webp"
+            alt=""
             className="w-full h-full object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-dark/90 via-dark/70 to-dark" />
@@ -74,7 +76,7 @@ export default function About() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <span className="text-gold text-sm font-medium uppercase tracking-[0.2em]">Notre Histoire</span>
+              <span className="text-gold-dark text-sm font-medium uppercase tracking-[0.2em]">Notre Histoire</span>
               <h2 className="font-serif text-3xl md:text-4xl font-bold text-dark mt-3 mb-6 leading-tight">
                 Des racines profondes, une cuisine d'exception
               </h2>
@@ -104,13 +106,14 @@ export default function About() {
               className="relative"
             >
               <img
-                src="/photo/image-section/image-section-notre-histoire.jpg"
+                src="/photo/image-section/image-section-notre-histoire.webp"
                 alt="Équipe en cuisine"
+                loading="lazy"
                 className="rounded-2xl shadow-2xl w-full h-[500px] object-cover"
               />
               <div className="absolute -bottom-6 -right-6 bg-gold text-dark rounded-xl p-6 shadow-xl hidden md:block">
                 <span className="font-serif text-3xl font-bold">10+</span>
-                <p className="text-sm text-dark/70 mt-1">Chefs passionnés</p>
+                <p className="text-sm text-dark mt-1">Chefs passionnés</p>
               </div>
             </motion.div>
           </div>
@@ -130,7 +133,7 @@ export default function About() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 group"
               >
-                <span className="font-serif text-5xl font-bold text-gold/30 group-hover:text-gold/50 transition-colors duration-300">
+                <span className="font-serif text-5xl font-bold text-gold-dark transition-colors duration-300">
                   {v.number}
                 </span>
                 <h3 className="font-serif text-xl font-bold text-dark mt-4 mb-3">{v.title}</h3>
@@ -183,7 +186,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <span className="text-gold text-sm font-medium uppercase tracking-[0.2em]">Le Chef</span>
+            <span className="text-gold-dark text-sm font-medium uppercase tracking-[0.2em]">Le Chef</span>
             <h2 className="font-serif text-3xl md:text-4xl font-bold text-dark mt-3 mb-6 leading-tight">
               Une vision, un talent, une signature
             </h2>

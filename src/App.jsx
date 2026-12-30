@@ -1,22 +1,29 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import BackToTop from './components/BackToTop';
 import Home from './pages/Home';
-import Menu from './pages/Menu';
-import About from './pages/About';
-import Gallery from './pages/Gallery';
-import Reservation from './pages/Reservation';
-import Contact from './pages/Contact';
-import NotFound from './pages/NotFound';
 
-function Layout({ children }) {
+const Menu = lazy(() => import('./pages/Menu'));
+const About = lazy(() => import('./pages/About'));
+const Gallery = lazy(() => import('./pages/Gallery'));
+const Reservation = lazy(() => import('./pages/Reservation'));
+const Contact = lazy(() => import('./pages/Contact'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+
+function Layout() {
   return (
     <div className="min-h-screen flex flex-col">
       <ScrollToTop />
       <Header />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 overflow-x-clip">
+        <Suspense fallback={<div className="min-h-screen bg-dark" />}>
+          <Outlet />
+        </Suspense>
+      </main>
       <Footer />
       <BackToTop />
     </div>
@@ -24,15 +31,24 @@ function Layout({ children }) {
 }
 
 const router = createBrowserRouter([
-  { path: '/', element: <Layout><Home /></Layout> },
-  { path: '/menu', element: <Layout><Menu /></Layout> },
-  { path: '/about', element: <Layout><About /></Layout> },
-  { path: '/gallery', element: <Layout><Gallery /></Layout> },
-  { path: '/reservation', element: <Layout><Reservation /></Layout> },
-  { path: '/contact', element: <Layout><Contact /></Layout> },
-  { path: '*', element: <Layout><NotFound /></Layout> },
+  {
+    element: <Layout />,
+    children: [
+      { path: '/', element: <Home /> },
+      { path: '/menu', element: <Menu /> },
+      { path: '/about', element: <About /> },
+      { path: '/gallery', element: <Gallery /> },
+      { path: '/reservation', element: <Reservation /> },
+      { path: '/contact', element: <Contact /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
 ]);
 
 export default function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <MotionConfig reducedMotion="user">
+      <RouterProvider router={router} />
+    </MotionConfig>
+  );
 }

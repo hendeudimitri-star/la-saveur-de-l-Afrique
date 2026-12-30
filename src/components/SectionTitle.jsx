@@ -10,7 +10,7 @@ export default function SectionTitle({ subtitle, title, align = 'center', light 
       className={`max-w-2xl ${align === 'center' ? 'mx-auto text-center' : 'text-left'}`}
     >
       <span className={`inline-block text-sm font-medium uppercase tracking-[0.2em] mb-3 ${
-        light ? 'text-gold' : 'text-gold'
+        light ? 'text-gold' : 'text-gold-dark'
       }`}>
         {subtitle}
       </span>
@@ -19,9 +19,7 @@ export default function SectionTitle({ subtitle, title, align = 'center', light 
       }`}>
         {title}
       </h2>
-      <div className={`w-16 h-0.5 mt-4 ${align === 'center' ? 'mx-auto' : ''} ${
-        light ? 'bg-gold' : 'bg-gold'
-      }`} />
+      <div className={`w-16 h-0.5 mt-4 ${align === 'center' ? 'mx-auto' : ''}  bg-gold`} />
     </motion.div>
   );
 }

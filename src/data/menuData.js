@@ -8,7 +8,7 @@ export const categories = [
         name: "Beignets Haricots (Cameroonian Puff Puff)",
         description: "Beignets légers et moelleux à base de farine et de haricots, parfumés aux épices douces et servis avec une sauce tamarin légèrement sucrée",
         price: '3 500 FCFA',
-        image: "/photo/Beignets-Haricots-Cameroonian-Puff-Puff.jpg",
+        image: "/photo/thumbs/Beignets-Haricots-Cameroonian-Puff-Puff.webp",
         badge: 'Spécialité',
       },
       {
@@ -16,7 +16,7 @@ export const categories = [
         name: "Samoussas au poulet, curry et emmental râpé fondant",
         description: "Triangles croustillants garnis d'un savoureux mélange de poulet épicé au curry, oignons fondants et emmental gratiné, servis avec une sauce douce",
         price: '4 000 FCFA',
-        image: "/photo/Samoussas-au-poulet-curry-et-emmental-rape-fondant.jpg",
+        image: "/photo/thumbs/Samoussas-au-poulet-curry-et-emmental-rape-fondant.webp",
         badge: null,
       },
       {
@@ -24,7 +24,7 @@ export const categories = [
         name: "Salade Crevettes, Pamplemousse, Avocat, Feta, Sésame",
         description: "Salade fraîche et colorée aux crevettes sautées, quartiers de pamplemousse juteux, avocat crémeux, feta émiettée et graines de sésame toastées",
         price: '4 500 FCFA',
-        image: "/photo/Salade-Crevettes-Pamplemousse-Avocat-Feta-Sesame.jpg",
+        image: "/photo/thumbs/Salade-Crevettes-Pamplemousse-Avocat-Feta-Sesame.webp",
         badge: 'Léger',
       },
       {
@@ -32,7 +32,7 @@ export const categories = [
         name: "Salade de homard et crevette à la vinaigrette de framboise et fraise",
         description: "Salade gastronomique aux morceaux de homard et crevettes, servie sur un lit de mesclun avec une vinaigrette acidulée aux framboises et fraises fraîches",
         price: '6 000 FCFA',
-        image: "/photo/Salade-de-homard-et-crevette-a-la-vinaigrette-de-framboise-et-fraise.jpg",
+        image: "/photo/thumbs/Salade-de-homard-et-crevette-a-la-vinaigrette-de-framboise-et-fraise.webp",
         badge: 'Premium',
       },
       {
@@ -40,7 +40,7 @@ export const categories = [
         name: "Czars lounge SOUPS",
         description: "Potage onctueux aux légumes africains, relevé d'épices douces et agrémenté de morceaux de viande tendre, une entrée réconfortante",
         price: '3 000 FCFA',
-        image: "/photo/Czars-lounge-SOUPS.jpg",
+        image: "/photo/thumbs/Czars-lounge-SOUPS.webp",
         badge: null,
       },
       {
@@ -48,7 +48,7 @@ export const categories = [
         name: "Salada Crocante",
         description: "Salade croquante du jardin, mélange de jeunes pousses, légumes frais de saison, noix et vinaigrette maison aux herbes africaines",
         price: '3 000 FCFA',
-        image: "/photo/Salada-Crocante.jpg",
+        image: "/photo/thumbs/Salada-Crocante.webp",
         badge: 'Végétarien',
       },
     ],
@@ -62,7 +62,7 @@ export const categories = [
         name: "Poulet DG",
         description: "Poulet fermier braisé à la perfection, mijoté avec des légumes frais croquants et du plantain frit doré, le tout relevé d'une sauce épicée camerounaise",
         price: '7 500 FCFA',
-        image: "/photo/Poulet-DG.jpg",
+        image: "/photo/thumbs/Poulet-DG.webp",
         badge: 'Plat Star',
       },
       {
@@ -70,7 +70,7 @@ export const categories = [
         name: "Eru au garri",
         description: "Plat emblématique d'Afrique centrale : feuilles d'eru finement hachées mijotées aux épinards, crevettes séchées, viande fumée et huile rouge, servi avec du garri",
         price: '7 000 FCFA',
-        image: "/photo/Eru-au-garri-recette.jpg",
+        image: "/photo/thumbs/Eru-au-garri-recette.webp",
         badge: 'Signature',
       },
       {
@@ -78,7 +78,7 @@ export const categories = [
         name: "Koki chaud",
         description: "Gâteau de niébé (cornilles) fraîchement préparé, enveloppé dans des feuilles de bananier et cuit à la vapeur, accompagné de poisson fumé et de sauce",
         price: '6 500 FCFA',
-        image: "/photo/koki-chaud.jpg",
+        image: "/photo/thumbs/koki-chaud.webp",
         badge: 'Tradition',
       },
       {
@@ -86,7 +86,7 @@ export const categories = [
         name: "Sanga south Cameroon",
         description: "Pâte de maïs fermentée d'origine camerounaise, préparée avec des feuilles de manioc pilées, de la viande fumée et des épices traditionnelles du Sud",
         price: '6 000 FCFA',
-        image: "/photo/Sanga-south-Cameroon.jpg",
+        image: "/photo/thumbs/Sanga-south-Cameroon.webp",
         badge: 'Régional',
       },
       {
@@ -94,7 +94,7 @@ export const categories = [
         name: "Poisson braisé",
         description: "Poisson frais entier mariné aux épices camerounaises, grillé lentement au feu de bois, badigeonné d'huile rouge et servi avec plantain et légumes verts",
         price: '9 000 FCFA',
-        image: "/photo/poisson-braise.jpg",
+        image: "/photo/thumbs/poisson-braise.webp",
         badge: 'Grillade',
       },
       {
@@ -102,7 +102,7 @@ export const categories = [
         name: "Dongo-dongo (Okra soup)",
         description: "Soupe traditionnelle onctueuse à base de gombo (okra) frais, agrémentée de viande fumée, crevettes et poisson, servie avec du foufou ou du riz",
         price: '6 500 FCFA',
-        image: "/photo/Dongo-dongo-Okra-soup.jpg",
+        image: "/photo/thumbs/Dongo-dongo-Okra-soup.webp",
         badge: null,
       },
       {
@@ -110,7 +110,7 @@ export const categories = [
         name: "Atchieke poisson",
         description: "Semoule de manioc fermentée (attiéké), fine et parfumée, accompagnée de poisson grillé, d'oignons confits et de tomates fraîches",
         price: '6 000 FCFA',
-        image: "/photo/atchieke-poisson.jpg",
+        image: "/photo/thumbs/atchieke-poisson.webp",
         badge: 'Léger',
       },
       {
@@ -118,7 +118,7 @@ export const categories = [
         name: "Foutou banane & sauce djoumgblé",
         description: "Purée de banane plantain pilée (foutou), servie avec une généreuse sauce djoumgblé aux écrevisses séchées, un classique de la cuisine camerounaise",
         price: '6 500 FCFA',
-        image: "/photo/Foutou-banane-et-sauce-djoumgble.jpg",
+        image: "/photo/thumbs/Foutou-banane-et-sauce-djoumgble.webp",
         badge: 'Authentique',
       },
       {
@@ -126,7 +126,7 @@ export const categories = [
         name: "Riz mon seigneur",
         description: "Riz blanc long grain cuit à la vapeur, parfumé au bouillon de légumes et aux épices douces, accompagnement idéal pour tous nos plats",
         price: '2 500 FCFA',
-        image: "/photo/riz-mon-seigneur.jpg",
+        image: "/photo/thumbs/riz-mon-seigneur.webp",
         badge: null,
       },
       {
@@ -134,7 +134,7 @@ export const categories = [
         name: "Riz sauce verte",
         description: "Riz parfumé nappé d'une sauce verte onctueuse aux herbes fraîches, épinards et épices africaines, une explosion de saveurs végétales",
         price: '4 000 FCFA',
-        image: "/photo/riz-sauce-verte.jpg",
+        image: "/photo/thumbs/riz-sauce-verte.webp",
         badge: 'Végétarien',
       },
     ],
@@ -148,7 +148,7 @@ export const categories = [
         name: "Bongo tchobi accompagnement plantain vapeur",
         description: "Poisson mijoté dans une sauce noire parfumée aux écrevisses et épices camerounaises, servi avec du plantain vapeur fondant",
         price: '7 000 FCFA',
-        image: "/photo/Bongo-tchobi-accompagnement-plantain-vapeur.jpg",
+        image: "/photo/thumbs/Bongo-tchobi-accompagnement-plantain-vapeur.webp",
         badge: 'Spécialité',
       },
       {
@@ -156,7 +156,7 @@ export const categories = [
         name: "Brochette de porc",
         description: "Brochettes de porc marinées aux épices africaines et grillées au charbon de bois, servies avec une sauce piquante et des oignons frits",
         price: '5 000 FCFA',
-        image: "/photo/brochette-de-porc.jpg",
+        image: "/photo/thumbs/brochette-de-porc.webp",
         badge: null,
       },
       {
@@ -164,15 +164,15 @@ export const categories = [
         name: "Colombo d'agneau",
         description: "Ragoût d'agneau mijoté longuement au colombo, un mélange d'épices antillaises et africaines, accompagné de riz parfumé et de légumes",
         price: '7 500 FCFA',
-        image: "/photo/Colombo-dagneau.jpg",
+        image: "/photo/thumbs/Colombo-dagneau.webp",
         badge: 'Plat Star',
       },
       {
         id: 20,
-        name: "Poulet braissé",
+        name: "Poulet braisé",
         description: "Poulet fermier généreusement mariné aux épices secrètes, grillé lentement jusqu'à obtenir une peau croustillante et une chair tendre et juteuse",
         price: '7 000 FCFA',
-        image: "/photo/poulet-braisser.jpg",
+        image: "/photo/thumbs/poulet-braisser.webp",
         badge: 'Favori',
       },
       {
@@ -180,7 +180,7 @@ export const categories = [
         name: "Crabe à la sauce fruitière",
         description: "Crabe frais cuisiné dans une sauce onctueuse aux fruits tropicaux — mangue, ananas et papaye — sucrée-salée, servie avec du riz ou du pain",
         price: '8 500 FCFA',
-        image: "/photo/crabe-a-la-sauce-fruitiere.jpg",
+        image: "/photo/thumbs/crabe-a-la-sauce-fruitiere.webp",
         badge: 'Premium',
       },
       {
@@ -188,7 +188,7 @@ export const categories = [
         name: "Nigerian Fried Rice",
         description: "Riz frit à la nigériane, sauté avec des légumes croquants, du foie, des crevettes et du poulet, relevé d'épices et de curry",
         price: '5 500 FCFA',
-        image: "/photo/Nigerian-Fried-Rice.jpg",
+        image: "/photo/thumbs/Nigerian-Fried-Rice.webp",
         badge: null,
       },
       {
@@ -196,7 +196,7 @@ export const categories = [
         name: "Nigerian Okra Soup with Garri",
         description: "Soupe d'okra nigériane épaisse et savoureuse, préparée avec du bœuf, des crevettes, de l'huile de palme et servie avec du garri",
         price: '6 000 FCFA',
-        image: "/photo/Nigerian-Okra-Soup-with-Garri.jpg",
+        image: "/photo/thumbs/Nigerian-Okra-Soup-with-Garri.webp",
         badge: null,
       },
       {
@@ -204,7 +204,7 @@ export const categories = [
         name: "Couscous de maïs kelen kelen",
         description: "Couscous de maïs finement granulé, cuit à la vapeur et servi avec une sauce légère aux légumes et épices douces",
         price: '4 500 FCFA',
-        image: "/photo/couscous-africain.jpg",
+        image: "/photo/thumbs/couscous-africain.webp",
         badge: 'Tradition',
       },
       {
@@ -212,7 +212,7 @@ export const categories = [
         name: "Mafé Malien Maison",
         description: "Tigadégué — ragoût traditionnel malien à base de viande mijotée dans une sauce onctueuse à la pâte d'arachide, servi avec du riz blanc",
         price: '6 500 FCFA',
-        image: "/photo/Delicieuse-Recette-de-Tigadegue-Mafe-Malien-Maison.jpg",
+        image: "/photo/thumbs/Delicieuse-Recette-de-Tigadegue-Mafe-Malien-Maison.webp",
         badge: 'Signature',
       },
       {
@@ -220,7 +220,7 @@ export const categories = [
         name: "Spécial midi",
         description: "Notre suggestion du midi : un plat complet équilibré élaboré chaque jour par le chef, alliant protéine, légumes de saison et accompagnement",
         price: '5 000 FCFA',
-        image: "/photo/special-midi.jpg",
+        image: "/photo/thumbs/special-midi.webp",
         badge: 'Du jour',
       },
       {
@@ -228,8 +228,8 @@ export const categories = [
         name: "Spécial week-end",
         description: "Grande assiette du week-end : sélection généreuse de nos meilleures préparations, idéale pour un déjeuner dominical en famille",
         price: '7 000 FCFA',
-        image: "/photo/special-week-end.jpg",
-        badge: 'Family',
+        image: "/photo/thumbs/special-week-end.webp",
+        badge: 'Famille',
       },
     ],
   },
@@ -242,7 +242,7 @@ export const categories = [
         name: "Manioc vapeur",
         description: "Manioc frais cuit à la vapeur, tendre et fondant, accompagné de feuilles de manioc pilées et d'une touche d'huile rouge",
         price: '2 500 FCFA',
-        image: "/photo/manioc-vapeur.jpg",
+        image: "/photo/thumbs/manioc-vapeur.webp",
         badge: null,
       },
     ],
@@ -256,7 +256,7 @@ export const categories = [
         name: "Mousse au chocolat",
         description: "Mousse aérienne au chocolat noir 70%, infusée au gingembre frais, surmontée d'éclats de cacao et d'une touche de caramel",
         price: '4 500 FCFA',
-        image: "/photo/Mousse-au-chocolat.jpg",
+        image: "/photo/thumbs/Mousse-au-chocolat.webp",
         badge: 'Premium',
       },
       {
@@ -264,7 +264,7 @@ export const categories = [
         name: "Cheesecake",
         description: "Cheesecake onctueux à la vanille sur une base de biscuits croustillants, nappé d'un coulis de fruits rouges ou de caramel beurre salé",
         price: '4 000 FCFA',
-        image: "/photo/Cheesecake.jpg",
+        image: "/photo/thumbs/Cheesecake.webp",
         badge: 'Fait Maison',
       },
       {
@@ -272,7 +272,7 @@ export const categories = [
         name: "Tiramisu au spéculoos",
         description: "Notre version du tiramisu classique revisité avec des biscuits spéculoos, crème au mascarpone légère et saupoudrage de cacao amer",
         price: '4 000 FCFA',
-        image: "/photo/tiramisu-au-speculoos.jpg",
+        image: "/photo/thumbs/tiramisu-au-speculoos.webp",
         badge: null,
       },
     ],
@@ -286,7 +286,7 @@ export const categories = [
         name: "Bières disponibles",
         description: "Sélection de bières locales et internationales : pression et bouteilles, dont les célèbres marques camerounaises (Mützig, Beaufort, Castel)",
         price: '2 000 - 5 000 FCFA',
-        image: "/photo/image-des-bieres-disponible.jpg",
+        image: "/photo/thumbs/image-des-bieres-disponible.webp",
         badge: null,
       },
       {
@@ -294,7 +294,7 @@ export const categories = [
         name: "Champagnes disponibles",
         description: "Carte de champagnes prestigieux et de vins pétillants, parfaits pour vos célébrations et moments d'exception au restaurant",
         price: '15 000 - 50 000 FCFA',
-        image: "/photo/image-des-champagne-disponible.jpg",
+        image: "/photo/thumbs/image-des-champagne-disponible.webp",
         badge: 'Premium',
       },
       {
@@ -302,7 +302,7 @@ export const categories = [
         name: "Jus de fruit disponibles",
         description: "Jus de fruits frais pressés maison : bissap, gingembre, tamarin, ananas, mangue — des saveurs authentiques d'Afrique",
         price: '2 500 FCFA',
-        image: "/photo/image-des-jus-de-fruit-disponible.jpg",
+        image: "/photo/thumbs/image-des-jus-de-fruit-disponible.webp",
         badge: 'Maison',
       },
       {
@@ -310,7 +310,7 @@ export const categories = [
         name: "Jus naturel extrait de fruit frais disponibles",
         description: "Jus naturels 100% pur fruits, extraits à froid sur place : orange, papaye, pastèque, fruit de la passion — sans sucre ajouté",
         price: '3 000 FCFA',
-        image: "/photo/image-des-jus-naturel-extrait-de-fruit-frais-disponible.jpg",
+        image: "/photo/thumbs/image-des-jus-naturel-extrait-de-fruit-frais-disponible.webp",
         badge: 'Naturel',
       },
       {
@@ -318,7 +318,7 @@ export const categories = [
         name: "Whisky disponibles",
         description: "Carte de whiskys d'exception : single malts écossais, bourbons américains et blends de prestige pour accompagner votre repas",
         price: '8 000 - 30 000 FCFA',
-        image: "/photo/image-des-whisky-disponible.jpg",
+        image: "/photo/thumbs/image-des-whisky-disponible.webp",
         badge: 'Premium',
       },
     ],

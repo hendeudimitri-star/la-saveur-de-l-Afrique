@@ -1,5 +1,12 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import FormField from '../components/FormField';
+import WhatsAppUnavailable from '../components/WhatsAppUnavailable';
+import { openingHours, restaurant } from '../config/restaurant';
+import { displayTime, formatDate, getTimeSlots, restaurantNow } from '../utils/booking';
+import { isEmail, isPhone } from '../utils/validation';
+import { reservationMessage, whatsappUrl } from '../utils/whatsapp';
+import usePageTitle from '../utils/usePageTitle';
 
 const initialForm = {
   name: '',
@@ -12,13 +19,23 @@ const initialForm = {
 };
 
 export default function Reservation() {
+  usePageTitle('Réservation');
   const [form, setForm] = useState(initialForm);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [sentUrl, setSentUrl] = useState(null);
+  const [isUnavailable, setIsUnavailable] = useState(false);
   const [errors, setErrors] = useState({});
+
+  const timeSlots = getTimeSlots(form.date);
+  const today = restaurantNow().date;
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    setForm((prev) => {
+      const next = { ...prev, [name]: value };
+      // L'heure choisie peut ne plus exister à la nouvelle date.
+      if (name === 'date' && !getTimeSlots(value).includes(prev.time)) next.time = '';
+      return next;
+    });
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
   };
 
@@ -26,39 +43,43 @@ export default function Reservation() {
     const newErrors = {};
     if (!form.name.trim()) newErrors.name = 'Le nom est requis';
     if (!form.phone.trim()) newErrors.phone = 'Le téléphone est requis';
-    if (!form.email.trim()) newErrors.email = 'L\'email est requis';
+    else if (!isPhone(form.phone)) newErrors.phone = 'Numéro de téléphone invalide';
+    if (form.email.trim() && !isEmail(form.email)) newErrors.email = 'Adresse email invalide';
     if (!form.date) newErrors.date = 'La date est requise';
-    if (!form.time) newErrors.time = 'L\'heure est requise';
+    else if (timeSlots.length === 0) newErrors.date = 'Aucun créneau disponible à cette date';
+    else if (!timeSlots.includes(form.time)) newErrors.time = "L'heure est requise";
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    return newErrors;
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!validate()) return;
-    setIsSubmitted(true);
+    const [firstError] = Object.keys(validate());
+    if (firstError) {
+      e.currentTarget.elements[firstError].focus();
+      return;
+    }
+    const url = whatsappUrl(reservationMessage(form));
+    if (!url) {
+      setIsUnavailable(true);
+      return;
+    }
+    window.open(url, '_blank', 'noopener');
+    setSentUrl(url);
   };
 
   const handleNewReservation = () => {
     setForm(initialForm);
-    setIsSubmitted(false);
+    setSentUrl(null);
   };
-
-  const timeSlots = [];
-  for (let h = 11; h <= 22; h++) {
-    timeSlots.push(`${h.toString().padStart(2, '0')}:00`);
-    timeSlots.push(`${h.toString().padStart(2, '0')}:30`);
-  }
-
-  const today = new Date().toISOString().split('T')[0];
 
   return (
     <>
       <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-dark overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="/photo/banner/banner-hero-section-reservasion.jpg"
-            alt="Réservation"
+            src="/photo/banner/banner-hero-section-reservasion.webp"
+            alt=""
             className="w-full h-full object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-dark/90 via-dark/70 to-dark" />
@@ -83,7 +104,7 @@ export default function Reservation() {
       <section className="py-16 lg:py-24 bg-cream">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatePresence mode="wait">
-            {isSubmitted ? (
+            {sentUrl ? (
               <motion.div
                 key="success"
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -96,15 +117,14 @@ export default function Reservation() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h2 className="font-serif text-3xl font-bold text-dark mb-4">Réservation confirmée !</h2>
-                <p className="text-dark/60 mb-2">
-                  Merci <strong className="text-dark">{form.name}</strong>, votre réservation a bien été enregistrée.
+                <h2 className="font-serif text-3xl font-bold text-dark mb-4">Plus qu'une étape !</h2>
+                <p className="text-dark/70 mb-4">
+                  Votre demande pour le <strong className="text-dark">{formatDate(form.date)}</strong> à <strong className="text-dark">{displayTime(form.time)}</strong> est
+                  prête dans WhatsApp. Appuyez sur <strong className="text-dark">Envoyer</strong> pour nous la transmettre.
                 </p>
-                <p className="text-dark/60 mb-8">
-                  Nous vous attendons le <strong className="text-dark">{form.date}</strong> à <strong className="text-dark">{form.time}</strong> pour <strong className="text-dark">{form.guests} personne(s)</strong>.
-                </p>
-                <p className="text-dark/40 text-sm mb-8">
-                  Un email de confirmation a été envoyé à <strong className="text-dark/60">{form.email}</strong>
+                <p className="text-dark/70 text-sm mb-8">
+                  Votre table sera réservée dès que nous vous aurons répondu. WhatsApp ne s'est pas ouvert ?{' '}
+                  <a href={sentUrl} target="_blank" rel="noopener noreferrer" className="text-forest font-semibold underline">Ouvrir WhatsApp</a>
                 </p>
                 <button
                   onClick={handleNewReservation}
@@ -119,104 +139,39 @@ export default function Reservation() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
+                noValidate
                 onSubmit={handleSubmit}
                 className="bg-white rounded-2xl p-8 md:p-12 shadow-sm"
               >
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-dark mb-2">Nom complet</label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={form.name}
-                      onChange={handleChange}
-                      className={`w-full px-4 py-3 rounded-xl border ${errors.name ? 'border-red-400' : 'border-sand-dark'} bg-sand/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors`}
-                      placeholder="Votre nom"
-                    />
-                    {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-dark mb-2">Téléphone</label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={form.phone}
-                      onChange={handleChange}
-                      className={`w-full px-4 py-3 rounded-xl border ${errors.phone ? 'border-red-400' : 'border-sand-dark'} bg-sand/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors`}
-                      placeholder="+237 6XX XXX XXX"
-                    />
-                    {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-dark mb-2">Email</label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={form.email}
-                      onChange={handleChange}
-                      className={`w-full px-4 py-3 rounded-xl border ${errors.email ? 'border-red-400' : 'border-sand-dark'} bg-sand/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors`}
-                      placeholder="email@exemple.com"
-                    />
-                    {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-dark mb-2">Date</label>
-                    <input
-                      type="date"
-                      name="date"
-                      value={form.date}
-                      onChange={handleChange}
-                      min={today}
-                      className={`w-full px-4 py-3 rounded-xl border ${errors.date ? 'border-red-400' : 'border-sand-dark'} bg-sand/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors`}
-                    />
-                    {errors.date && <p className="text-red-500 text-xs mt-1">{errors.date}</p>}
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-dark mb-2">Heure</label>
-                    <select
-                      name="time"
-                      value={form.time}
-                      onChange={handleChange}
-                      className={`w-full px-4 py-3 rounded-xl border ${errors.time ? 'border-red-400' : 'border-sand-dark'} bg-sand/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors`}
-                    >
-                      <option value="">Sélectionnez une heure</option>
-                      {timeSlots.map((slot) => (
-                        <option key={slot} value={slot}>{slot}</option>
-                      ))}
-                    </select>
-                    {errors.time && <p className="text-red-500 text-xs mt-1">{errors.time}</p>}
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-dark mb-2">Nombre de personnes</label>
-                    <select
-                      name="guests"
-                      value={form.guests}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl border border-sand-dark bg-sand/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors"
-                    >
-                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
-                        <option key={n} value={n}>{n} {n > 1 ? 'personnes' : 'personne'}</option>
-                      ))}
-                      <option value="10+">10+ personnes</option>
-                    </select>
-                  </div>
+                  <FormField label="Nom complet" type="text" name="name" autoComplete="name" value={form.name} onChange={handleChange} error={errors.name} placeholder="Votre nom" />
+                  <FormField label="Téléphone" type="tel" name="phone" autoComplete="tel" value={form.phone} onChange={handleChange} error={errors.phone} placeholder="+237 6XX XXX XXX" />
+                  <FormField label="Email (optionnel)" type="email" name="email" autoComplete="email" value={form.email} onChange={handleChange} error={errors.email} placeholder="email@exemple.com" />
+                  <FormField label="Date" type="date" name="date" min={today} value={form.date} onChange={handleChange} error={errors.date} />
+                  <FormField label="Heure" as="select" name="time" value={form.time} onChange={handleChange} error={errors.time} disabled={timeSlots.length === 0}>
+                    <option value="">
+                      {!form.date ? "Choisissez d'abord une date" : timeSlots.length ? 'Sélectionnez une heure' : 'Aucun créneau à cette date'}
+                    </option>
+                    {timeSlots.map((slot) => (
+                      <option key={slot} value={slot}>{displayTime(slot)}</option>
+                    ))}
+                  </FormField>
+                  <FormField label="Nombre de personnes" as="select" name="guests" value={form.guests} onChange={handleChange}>
+                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+                      <option key={n} value={n}>{n} {n > 1 ? 'personnes' : 'personne'}</option>
+                    ))}
+                    <option value="Plus de 10">Plus de 10 personnes</option>
+                  </FormField>
                 </div>
                 <div className="mt-6">
-                  <label className="block text-sm font-medium text-dark mb-2">Message (optionnel)</label>
-                  <textarea
-                    name="message"
-                    value={form.message}
-                    onChange={handleChange}
-                    rows={3}
-                    className="w-full px-4 py-3 rounded-xl border border-sand-dark bg-sand/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors resize-none"
-                    placeholder="Allergies, occasions spéciales, préférences..."
-                  />
+                  <FormField label="Message (optionnel)" as="textarea" name="message" rows={3} className="resize-none" value={form.message} onChange={handleChange} placeholder="Allergies, occasions spéciales, préférences..." />
                 </div>
+                {isUnavailable && <WhatsAppUnavailable />}
                 <button
                   type="submit"
                   className="w-full mt-8 bg-gold hover:bg-gold-light text-dark font-semibold px-8 py-4 rounded-full transition-all duration-300 text-sm uppercase tracking-wider hover:shadow-lg hover:shadow-gold/25"
                 >
-                  Confirmer la réservation
+                  Demander une réservation sur WhatsApp
                 </button>
               </motion.form>
             )}
@@ -227,19 +182,21 @@ export default function Reservation() {
       <section className="pb-16 lg:pb-20 bg-cream">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-sand rounded-2xl p-8 text-center">
-            <h3 className="font-serif text-xl font-bold text-dark mb-4">Informations</h3>
+            <h2 className="font-serif text-xl font-bold text-dark mb-4">Informations</h2>
             <div className="grid sm:grid-cols-3 gap-6 text-sm">
               <div>
-                <span className="text-gold font-medium">Horaires</span>
-                <p className="text-dark/60 mt-1">Lun-Jeu: 11h30-22h30<br />Ven-Sam: 11h30-23h30<br />Dim: 12h-21h</p>
+                <span className="text-gold-dark font-medium">Horaires</span>
+                {openingHours.map((h) => (
+                  <p key={h.label} className="text-dark/70 mt-1">{h.label} : {displayTime(h.open)}-{displayTime(h.close)}</p>
+                ))}
               </div>
               <div>
-                <span className="text-gold font-medium">Téléphone</span>
-                <p className="text-dark/60 mt-1">+237 123 456 789</p>
+                <span className="text-gold-dark font-medium">Téléphone</span>
+                <p className="text-dark/70 mt-1">{restaurant.phone}</p>
               </div>
               <div>
-                <span className="text-gold font-medium">Email</span>
-                <p className="text-dark/60 mt-1">contact@lasaveurdelafrique.com</p>
+                <span className="text-gold-dark font-medium">Email</span>
+                <p className="text-dark/70 mt-1 break-words">{restaurant.email}</p>
               </div>
             </div>
           </div>

@@ -1,17 +1,54 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import FormField from '../components/FormField';
+import WhatsAppUnavailable from '../components/WhatsAppUnavailable';
+import { openingHours, restaurant } from '../config/restaurant';
+import SocialLinks from '../components/SocialLinks';
+import { displayTime } from '../utils/booking';
+import { isEmail } from '../utils/validation';
+import { contactMessage, whatsappUrl } from '../utils/whatsapp';
+import usePageTitle from '../utils/usePageTitle';
+
+const initialForm = { name: '', email: '', subject: '', message: '' };
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
-  const [sent, setSent] = useState(false);
+  usePageTitle('Contact');
+  const [form, setForm] = useState(initialForm);
+  const [errors, setErrors] = useState({});
+  const [sentUrl, setSentUrl] = useState(null);
+  const [isUnavailable, setIsUnavailable] = useState(false);
 
   const handleChange = (e) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
+  };
+
+  const validate = () => {
+    const newErrors = {};
+    if (!form.name.trim()) newErrors.name = 'Le nom est requis';
+    if (!form.email.trim()) newErrors.email = "L'email est requis";
+    else if (!isEmail(form.email)) newErrors.email = 'Adresse email invalide';
+    if (!form.subject.trim()) newErrors.subject = 'Le sujet est requis';
+    if (!form.message.trim()) newErrors.message = 'Le message est requis';
+    setErrors(newErrors);
+    return newErrors;
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSent(true);
+    const [firstError] = Object.keys(validate());
+    if (firstError) {
+      e.currentTarget.elements[firstError].focus();
+      return;
+    }
+    const url = whatsappUrl(contactMessage(form));
+    if (!url) {
+      setIsUnavailable(true);
+      return;
+    }
+    window.open(url, '_blank', 'noopener');
+    setSentUrl(url);
   };
 
   return (
@@ -19,8 +56,8 @@ export default function Contact() {
       <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-dark overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="/photo/banner/banner-hero-section-contact.jpg"
-            alt="Contact"
+            src="/photo/banner/banner-hero-section-contact.webp"
+            alt=""
             className="w-full h-full object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-dark/90 via-dark/70 to-dark" />
@@ -52,7 +89,7 @@ export default function Contact() {
               transition={{ duration: 0.6 }}
             >
               <h2 className="font-serif text-3xl font-bold text-dark mb-8">Envoyez-nous un message</h2>
-              {sent ? (
+              {sentUrl ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -63,72 +100,33 @@ export default function Contact() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
                   </div>
-                  <h3 className="font-serif text-xl font-bold text-dark mb-2">Message envoyé !</h3>
-                  <p className="text-dark/60 text-sm">Nous vous répondrons dans les plus brefs délais.</p>
+                  <h3 className="font-serif text-xl font-bold text-dark mb-2">Plus qu'une étape !</h3>
+                  <p className="text-dark/70 text-sm">
+                    Votre message est prêt dans WhatsApp : appuyez sur <strong>Envoyer</strong> pour nous le transmettre.
+                    WhatsApp ne s'est pas ouvert ?{' '}
+                    <a href={sentUrl} target="_blank" rel="noopener noreferrer" className="text-forest font-semibold underline">Ouvrir WhatsApp</a>
+                  </p>
                   <button
-                    onClick={() => { setForm({ name: '', email: '', subject: '', message: '' }); setSent(false); }}
-                    className="mt-6 text-gold font-semibold text-sm hover:underline"
+                    onClick={() => { setForm(initialForm); setSentUrl(null); }}
+                    className="mt-6 text-gold-dark font-semibold text-sm hover:underline"
                   >
-                    Envoyer un autre message
+                    Écrire un autre message
                   </button>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form noValidate onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-sm font-medium text-dark mb-2">Nom complet</label>
-                      <input
-                        type="text"
-                        name="name"
-                        value={form.name}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-3 rounded-xl border border-sand-dark bg-sand/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors"
-                        placeholder="Votre nom"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-dark mb-2">Email</label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={form.email}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-3 rounded-xl border border-sand-dark bg-sand/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors"
-                        placeholder="email@exemple.com"
-                      />
-                    </div>
+                    <FormField label="Nom complet" type="text" name="name" autoComplete="name" value={form.name} onChange={handleChange} error={errors.name} placeholder="Votre nom" />
+                    <FormField label="Email" type="email" name="email" autoComplete="email" value={form.email} onChange={handleChange} error={errors.email} placeholder="email@exemple.com" />
                   </div>
-                  <div>
-                    <label className="block text-sm font-medium text-dark mb-2">Sujet</label>
-                    <input
-                      type="text"
-                      name="subject"
-                      value={form.subject}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-4 py-3 rounded-xl border border-sand-dark bg-sand/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors"
-                      placeholder="Sujet de votre message"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-dark mb-2">Message</label>
-                    <textarea
-                      name="message"
-                      value={form.message}
-                      onChange={handleChange}
-                      required
-                      rows={5}
-                      className="w-full px-4 py-3 rounded-xl border border-sand-dark bg-sand/50 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors resize-none"
-                      placeholder="Votre message..."
-                    />
-                  </div>
+                  <FormField label="Sujet" type="text" name="subject" value={form.subject} onChange={handleChange} error={errors.subject} placeholder="Sujet de votre message" />
+                  <FormField label="Message" as="textarea" name="message" rows={5} className="resize-none" value={form.message} onChange={handleChange} error={errors.message} placeholder="Votre message..." />
+                  {isUnavailable && <WhatsAppUnavailable />}
                   <button
                     type="submit"
                     className="w-full bg-forest hover:bg-forest-light text-cream font-semibold px-8 py-4 rounded-full transition-all duration-300 text-sm uppercase tracking-wider hover:shadow-lg hover:shadow-forest/25"
                   >
-                    Envoyer le message
+                    Envoyer sur WhatsApp
                   </button>
                 </form>
               )}
@@ -153,7 +151,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-dark">Adresse</h3>
-                      <p className="text-dark/60 text-sm mt-1">123 Boulevard de la République<br />Yaoundé, Cameroun — Afrique</p>
+                      <p className="text-dark/60 text-sm mt-1">{restaurant.street}<br />{restaurant.city}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -164,7 +162,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-dark">Téléphone</h3>
-                      <p className="text-dark/60 text-sm mt-1">+237 123 456 789</p>
+                      <p className="text-dark/60 text-sm mt-1"><a href={`tel:${restaurant.phone.replace(/\s/g, '')}`} className="hover:text-forest">{restaurant.phone}</a></p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -175,7 +173,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-dark">Email</h3>
-                      <p className="text-dark/60 text-sm mt-1">contact@lasaveurdelafrique.com</p>
+                      <p className="text-dark/60 text-sm mt-1"><a href={`mailto:${restaurant.email}`} className="hover:text-forest">{restaurant.email}</a></p>
                     </div>
                   </div>
                 </div>
@@ -184,38 +182,16 @@ export default function Contact() {
               <div className="border-t border-sand-dark pt-8">
                 <h3 className="font-serif text-xl font-bold text-dark mb-4">Horaires d'ouverture</h3>
                 <div className="space-y-3 text-sm">
-                  <div className="flex justify-between py-2 border-b border-sand-dark/50">
-                    <span className="text-dark/60">Lundi - Jeudi</span>
-                    <span className="font-medium">11h30 - 22h30</span>
-                  </div>
-                  <div className="flex justify-between py-2 border-b border-sand-dark/50">
-                    <span className="text-dark/60">Vendredi - Samedi</span>
-                    <span className="font-medium">11h30 - 23h30</span>
-                  </div>
-                  <div className="flex justify-between py-2">
-                    <span className="text-dark/60">Dimanche</span>
-                    <span className="font-medium">12h00 - 21h00</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="border-t border-sand-dark pt-8">
-                <h3 className="font-serif text-xl font-bold text-dark mb-4">Suivez-nous</h3>
-                <div className="flex gap-3">
-                  {['Facebook', 'Instagram', 'Twitter', 'WhatsApp'].map((social) => (
-                    <a
-                      key={social}
-                      href="#"
-                      className="w-12 h-12 rounded-xl border border-sand-dark flex items-center justify-center text-dark/40 hover:text-forest hover:border-forest transition-all duration-300"
-                      aria-label={social}
-                    >
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                        <path d={social === 'Facebook' ? 'M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z' : social === 'Instagram' ? 'M16 4H8a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4V8a4 4 0 0 0-4-4zm-4 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3.5-6.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z' : social === 'Twitter' ? 'M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z' : 'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z'} />
-                      </svg>
-                    </a>
+                  {openingHours.map((h) => (
+                    <div key={h.label} className="flex justify-between py-2 border-b border-sand-dark/50 last:border-b-0">
+                      <span className="text-dark/60">{h.label}</span>
+                      <span className="font-medium">{displayTime(h.open)} - {displayTime(h.close)}</span>
+                    </div>
                   ))}
                 </div>
               </div>
+
+              <SocialLinks title="Suivez-nous" className="border-t border-sand-dark pt-8" linkClassName="w-12 h-12 rounded-xl border border-sand-dark flex items-center justify-center text-dark/70 hover:text-forest hover:border-forest transition-all duration-300" />
             </motion.div>
           </div>
         </div>
@@ -228,7 +204,7 @@ export default function Contact() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <p className="text-dark/60">123 Boulevard de la République, Yaoundé, Cameroun — Afrique</p>
+            <p className="text-dark/70">{restaurant.street}, {restaurant.city}</p>
           </div>
         </div>
       </section>

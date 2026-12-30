@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { categories } from '../data/menuData';
+import usePageTitle from '../utils/usePageTitle';
 
 export default function Menu() {
+  usePageTitle("Notre menu");
   const [activeCategory, setActiveCategory] = useState(categories[0].id);
 
   const currentCategory = categories.find((c) => c.id === activeCategory);
@@ -12,8 +14,8 @@ export default function Menu() {
       <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-dark overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="/photo/banner/banner-hero-section-menu.jpg"
-            alt="Menu"
+            src="/photo/banner/banner-hero-section-menu.webp"
+            alt=""
             className="w-full h-full object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-dark/90 via-dark/70 to-dark" />
@@ -41,6 +43,8 @@ export default function Menu() {
             {categories.map((cat) => (
               <button
                 key={cat.id}
+                type="button"
+                aria-pressed={activeCategory === cat.id}
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-6 py-3 rounded-full text-sm font-medium uppercase tracking-wider transition-all duration-300 ${
                   activeCategory === cat.id
@@ -53,6 +57,7 @@ export default function Menu() {
             ))}
           </div>
 
+          <h2 className="sr-only">{currentCategory.name}</h2>
           <motion.div
             key={activeCategory}
             initial={{ opacity: 0, y: 20 }}
@@ -60,7 +65,7 @@ export default function Menu() {
             transition={{ duration: 0.4 }}
             className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            {currentCategory?.items.map((item, index) => (
+            {currentCategory.items.map((item, index) => (
               <motion.div
                 key={item.id}
                 initial={{ opacity: 0, y: 20 }}
@@ -72,6 +77,7 @@ export default function Menu() {
                   <img
                     src={item.image}
                     alt={item.name}
+                    loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   {item.badge && (
@@ -87,7 +93,7 @@ export default function Menu() {
                 <div className="p-6">
                   <div className="flex items-start justify-between mb-3">
                     <h3 className="font-serif text-xl font-bold text-dark">{item.name}</h3>
-                    <span className="text-gold font-bold text-sm whitespace-nowrap ml-4">{item.price}</span>
+                    <span className="text-gold-dark font-bold text-sm whitespace-nowrap ml-4">{item.price}</span>
                   </div>
                   <p className="text-dark/60 text-sm leading-relaxed">{item.description}</p>
                 </div>

@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import usePageTitle from '../utils/usePageTitle';
 
 export default function NotFound() {
+  usePageTitle("Page non trouvée");
   return (
     <div className="min-h-screen bg-cream flex items-center justify-center px-4">
       <div className="text-center">
@@ -10,7 +12,7 @@ export default function NotFound() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="font-serif text-[150px] md:text-[200px] font-bold text-gold/20 leading-none">404</span>
+          <span aria-hidden="true" className="font-serif text-[150px] md:text-[200px] font-bold text-gold/20 leading-none">404</span>
         </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
