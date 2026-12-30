@@ -1,0 +1,49 @@
+:root {
+  --ink: #14211b;
+  --soft: #55615b;
+  --line: #dfe4e0;
+  --white: #fff;
+  --mist: #f3f5f2;
+  --leaf: #10372a;
+  --leaf-2: #1d5341;
+  --plantain: #f7b731;
+  --chili: #b92f16;
+  --display: 'Gloock', Georgia, serif;
+  --body: 'Instrument Sans Variable', system-ui, sans-serif;
+  --gutter: max(clamp(16px, 5vw, 72px), env(safe-area-inset-left, 0px));
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 150px; -webkit-text-size-adjust: 100%; }
+html.locked { overflow: hidden; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--chili); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.field { display: grid; gap: 6px; align-content: start; }
+.field label, .label { font-weight: 600; font-size: .9375rem; }
+.field input:not([type=checkbox]), .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 11px 14px; font-size: 1rem; background: var(--white);
+  border: 1.5px solid #8b9690; border-radius: 6px;
+}
+.field textarea { min-height: 110px; resize: vertical; }
+.field :is(input, select, textarea):focus { outline: 0; border-color: var(--leaf); box-shadow: 0 0 0 3px rgb(16 55 42 / .18); }
+.field [aria-invalid] { border-color: var(--chili) !important; }
+.field-help { font-size: .875rem; color: var(--soft); line-height: 1.4; }
+.field-error { font-size: .875rem; color: var(--chili); font-weight: 600; }
+.trap { position: absolute; left: -9999px; }
+
+.dialog { border: 0; padding: 0; color: inherit; background: var(--white); border-radius: 10px; max-width: min(920px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; }
+.dialog::backdrop { background: rgb(8 22 16 / .72); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
